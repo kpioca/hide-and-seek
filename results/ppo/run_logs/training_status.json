@@ -1,0 +1,51 @@
+{
+    "Seek": {
+        "checkpoints": [
+            {
+                "steps": 2904,
+                "file_path": "results\\ppo\\Seek\\Seek-2904.onnx",
+                "reward": -1.3776666716051598,
+                "creation_time": 1760442865.75069,
+                "auxillary_file_paths": [
+                    "results\\ppo\\Seek\\Seek-2904.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 2904,
+            "file_path": "results\\ppo\\Seek.onnx",
+            "reward": -1.3776666716051598,
+            "creation_time": 1760442865.75069,
+            "auxillary_file_paths": [
+                "results\\ppo\\Seek\\Seek-2904.pt"
+            ]
+        }
+    },
+    "Hide": {
+        "checkpoints": [
+            {
+                "steps": 2904,
+                "file_path": "results\\ppo\\Hide\\Hide-2904.onnx",
+                "reward": -6.187666341662407,
+                "creation_time": 1760442865.821546,
+                "auxillary_file_paths": [
+                    "results\\ppo\\Hide\\Hide-2904.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 2904,
+            "file_path": "results\\ppo\\Hide.onnx",
+            "reward": -6.187666341662407,
+            "creation_time": 1760442865.821546,
+            "auxillary_file_paths": [
+                "results\\ppo\\Hide\\Hide-2904.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.7.1+cu118"
+    }
+}

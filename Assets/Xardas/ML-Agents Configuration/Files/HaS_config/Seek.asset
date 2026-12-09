@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c20943098c1bc9940b09b2b887dd00e4, type: 3}
+  m_Name: Seek
+  m_EditorClassIdentifier: 
+  behaviorName: Seek
+  trainerType: 0
+  summaryFreq: 10000
+  timeHorizon: 64
+  maxSteps: 0
+  keepCheckpoints: 5
+  evenCheckpoints: 0
+  checkpointInterval: 500000
+  initPath: 
+  threaded: 0
+  hyperparameters:
+    learningRate: 0.0003
+    batchSize: 1024
+    overwriteBufferSize: 1
+    bufferSize: 10240
+    overwriteLearningRateSchedule: 0
+    learningRateSchedule: 0
+    beta: 0.005
+    epsilon: 0.2
+    overwriteBetaSchedule: 0
+    betaSchedule: 0
+    overwriteEpsilonSchedule: 0
+    epsilonSchedule: 0
+    lambd: 0.95
+    numEpoch: 3
+    sharedCritic: 0
+    bufferInitSteps: 0
+    initEntcoef: 1
+    saveReplayBuffer: 0
+    tau: 0.005
+    stepsPerUpdate: 1
+    overwriteRewardSignalNumUpdate: 0
+    rewardSignalNumUpdate: 1
+  networkSettings:
+    hiddenUnits: 128
+    numLayers: 2
+    normalize: 0
+    visEncodeType: 0
+    conditioningType: 1
+    isUseMemory: 0
+    memory:
+      memorySize: 128
+      sequenceLength: 64
+  rewardSignals:
+    isUseExtrinsic: 1
+    extrinsic:
+      strength: 1
+      gamma: 0.99
+    isUseCuriosity: 1
+    curiosity:
+      strength: 0.02
+      gamma: 0.99
+      networkSettings:
+        hiddenUnits: 128
+        numLayers: 2
+        normalize: 0
+        visEncodeType: 0
+        conditioningType: 1
+        isUseMemory: 0
+        memory:
+          memorySize: 128
+          sequenceLength: 64
+      learningRate: 0.0003
+    isUseGail: 0
+    gail:
+      strength: 1
+      gamma: 0.99
+      demoPath: 
+      networkSettings:
+        hiddenUnits: 128
+        numLayers: 2
+        normalize: 0
+        visEncodeType: 0
+        conditioningType: 1
+        isUseMemory: 0
+        memory:
+          memorySize: 128
+          sequenceLength: 64
+      learningRate: 0.0003
+      useActions: 0
+      useVail: 0
+    isUseRnd: 0
+    rnd:
+      strength: 1
+      gamma: 0.99
+      networkSettings:
+        hiddenUnits: 128
+        numLayers: 2
+        normalize: 0
+        visEncodeType: 0
+        conditioningType: 1
+        isUseMemory: 0
+        memory:
+          memorySize: 128
+          sequenceLength: 64
+      learningRate: 0.0003
+  isUseBehavioralCloning: 0
+  behavioralCloning:
+    demoPath: 
+    strength: 0
+    steps: 0
+    overwriteBatchSize: 0
+    batchSize: 0
+    overwriteNumEpoch: 0
+    numEpoch: 0
+    samplesPerUpdate: 0
+  isUseSelfPlay: 0
+  selfPlay:
+    saveSteps: 20000
+    overwriteTeamChange: 0
+    teamChange: 100000
+    swapSteps: 10000
+    playAgainstLatestModelRatio: 0.5
+    window: 10
+    initialElo: 1200

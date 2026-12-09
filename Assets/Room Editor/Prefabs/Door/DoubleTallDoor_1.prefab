@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7383131319112367052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2214855979586327353}
+  m_Layer: 0
+  m_Name: DoubleTallDoor_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2214855979586327353
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7383131319112367052}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.4988372, y: 1, z: -53.69409}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6734467617890460299}
+  - {fileID: 8937634493568151881}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &4728903415102887281
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2214855979586327353}
+    m_Modifications:
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332576276429710105, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_Name
+      value: TallDoor_1 (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1ff5c0c88fd5a514eb7b2b695778a665, type: 3}
+--- !u!4 &8937634493568151881 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+    type: 3}
+  m_PrefabInstance: {fileID: 4728903415102887281}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6979745099937072819
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2214855979586327353}
+    m_Modifications:
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.231
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332576276429710105, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+        type: 3}
+      propertyPath: m_Name
+      value: TallDoor_1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1ff5c0c88fd5a514eb7b2b695778a665, type: 3}
+--- !u!4 &6734467617890460299 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4442989796402308152, guid: 1ff5c0c88fd5a514eb7b2b695778a665,
+    type: 3}
+  m_PrefabInstance: {fileID: 6979745099937072819}
+  m_PrefabAsset: {fileID: 0}
