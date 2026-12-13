@@ -1,5 +1,6 @@
 ﻿using Agents;
 using Training.Generation.Spawn_Place_Selector;
+using Training.Lessons.Scenario.Observations.Data;
 using Zenject;
 
 namespace Training.Environment.DI
@@ -15,6 +16,9 @@ namespace Training.Environment.DI
             Container.BindInterfacesAndSelfTo<EnvironmentController>().FromComponentsInHierarchy().AsSingle();
             Container.BindInterfacesAndSelfTo<AgentRegistry>().AsSingle();
             Container.BindInterfacesAndSelfTo<EpisodeManager>().AsSingle();
+            
+            Container.BindInterfacesAndSelfTo<ObservationProfile>().AsSingle();
+            
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 
 namespace Training.Generation.Spawn_Place_Selector
 {
@@ -8,6 +9,7 @@ namespace Training.Generation.Spawn_Place_Selector
         /// <summary>
         /// Минимальный размер комнаты подходящей для спавна (nxn)
         /// </summary>
-        public int MinRoomSize { get; set; } = 5;
+        [SerializeField] private int _minRoomSize = 5;
+        public int MinRoomSize => _minRoomSize;
     }
 }

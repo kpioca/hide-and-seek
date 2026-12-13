@@ -1,7 +1,13 @@
-﻿namespace Agents.Controller
+﻿using Agents.Agents;
+using Agents.Model.Interface;
+using Training.Lessons.Scenario.Observations.Interface;
+
+namespace Agents.Controller
 {
-    public class HiderController
+    public class HiderController: AgentController
     {
-        
+        public HiderController(IAgentModel model, IAgentView view, IObservationCollector observationCollector) : base(model, view, observationCollector)
+        {
+        }
     }
 }

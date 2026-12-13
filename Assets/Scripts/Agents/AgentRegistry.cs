@@ -6,12 +6,14 @@ namespace Agents
 {
     public class AgentRegistry: IAgentRegisty
     {
-        private List<EntityFacade> _allSeekerAgents = new();
-        public IReadOnlyList<EntityFacade> AllSeekerAgents => _allSeekerAgents;
-        private List<EntityFacade> _allHiderAgents = new();
-        public IReadOnlyList<EntityFacade> AllHiderAgents => _allHiderAgents;
-        private List<EntityFacade> _currentHiderAgents = new();
-        public IReadOnlyList<EntityFacade> CurrentHiderAgents => _currentHiderAgents;
+        private List<AgentFacade> _allAgents = new();
+        public IReadOnlyList<AgentFacade> AllAgents => _allAgents;
+        private List<AgentFacade> _allSeekerAgents = new();
+        public IReadOnlyList<AgentFacade> AllSeekerAgents => _allSeekerAgents;
+        private List<AgentFacade> _allHiderAgents = new();
+        public IReadOnlyList<AgentFacade> AllHiderAgents => _allHiderAgents;
+        private List<AgentFacade> _currentHiderAgents = new();
+        public IReadOnlyList<AgentFacade> CurrentHiderAgents => _currentHiderAgents;
         public SimpleMultiAgentGroup HiderGroup { get; private set; }
         public SimpleMultiAgentGroup SeekerGroup { get; private set; }
 
@@ -21,13 +23,16 @@ namespace Agents
                 SeekerGroup.UnregisterAgent(agent.Agent);
             foreach (var agent in CurrentHiderAgents)
                 HiderGroup.UnregisterAgent(agent.Agent);
+            _allAgents.Clear();
             _allSeekerAgents.Clear();
             _allHiderAgents.Clear();
             _currentHiderAgents.Clear();
         }
         
-        public void RegisterHider(EntityFacade agent)
+        public void RegisterHider(AgentFacade agent)
         {
+            if(!_allAgents.Contains(agent))
+                _allAgents.Add(agent);
             if(!_allHiderAgents.Contains(agent))
                 _allHiderAgents.Add(agent);
             if(!_currentHiderAgents.Contains(agent))
@@ -36,18 +41,21 @@ namespace Agents
             HiderGroup.RegisterAgent(agent.Agent);
         }
 
-        public void RegisterSeeker(EntityFacade agent)
+        public void RegisterSeeker(AgentFacade agent)
         {
+            if(!_allAgents.Contains(agent))
+                _allAgents.Add(agent);
             if(!_allSeekerAgents.Contains(agent))
                 _allSeekerAgents.Add(agent);
             
             SeekerGroup.RegisterAgent(agent.Agent);
         }
 
-        public void UnRegisterHider(EntityFacade agent)
+        public void UnRegisterHider(AgentFacade agent)
         {
             HiderGroup.UnregisterAgent(agent.Agent);
             _currentHiderAgents.Remove(agent);
+            _allAgents.Remove(agent);
         }
     }
 }

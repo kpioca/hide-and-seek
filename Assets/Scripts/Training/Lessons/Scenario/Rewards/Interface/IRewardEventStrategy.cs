@@ -1,4 +1,5 @@
 ﻿using System;
+using Training.Lessons.Rewards.Enum;
 
 namespace Training.Lessons.Rewards.Interface
 {
@@ -10,5 +11,6 @@ namespace Training.Lessons.Rewards.Interface
     public interface IRewardEventStrategy
     {
         Type EventType { get; }
+        RewardStrategyEventID ID { get; }
     }
 }

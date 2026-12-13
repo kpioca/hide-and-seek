@@ -4,8 +4,7 @@ using UnityEngine;
 
 namespace Agents
 {
-    public class SeekerView: MonoBehaviour, ISeekerView
+    public class SeekerView: AgentView, ISeekerView
     {
-        public EntityFacade Facade { get; private set; }
     }
 }

@@ -13,7 +13,7 @@ namespace Agents.Systems.Vision
 {
     public class AgentVisionSystem : MonoBehaviour, IAgentVision
     {
-        [Inject] protected RayPerceptionSensorComponent3D _raySensor;
+        [SerializeField] protected RayPerceptionSensorComponent3D _raySensor;
         [Inject] protected ILogger _logger;
 
         /// <summary>

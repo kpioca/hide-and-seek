@@ -8,6 +8,7 @@ namespace Training.Lessons.Scenario.Interface
         Guid ID { get; }
         Team Team { get; }
         bool IsAlive { get; }
+        bool IsTargetReached { get; }
         int AmountReachedTargets { get; }
     }
 }

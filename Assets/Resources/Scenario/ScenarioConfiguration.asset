@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0f35a300b14b75b5043bc2820c5d59, type: 3}
+  m_Name: ScenarioConfiguration
+  m_EditorClassIdentifier: 
+  <ObservationProfile>k__BackingField:
+    _observations: 
+  <ActionProfile>k__BackingField:
+    _discreteActions:
+    - _assemblyQualifiedName: Agents.Actions.Enum.ActionHiderDiscrete+Ability+ID,
+        Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - _assemblyQualifiedName: Agents.Actions.Enum.ActionHiderDiscrete+Ability+ID,
+        Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  <DurationEpisode>k__BackingField: 0

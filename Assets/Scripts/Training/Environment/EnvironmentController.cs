@@ -26,7 +26,7 @@ namespace Training.Environment
             
             GenerateMap(scenario.Configuration.MapGenerationSettings);
             ResetAgents();
-            ResetTimer(scenario.Configuration.DurationScenario);
+            ResetTimer(scenario.Configuration.DurationEpisode);
         }
 
         public void EndEpisode()

@@ -1,31 +1,48 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using Agents.Facade;
 using MathNet.Numerics;
+using Training.Lessons.Rewards.Enum;
 using Training.Lessons.Rewards.Interface;
 
 namespace Training.Lessons.Rewards
 {
     public sealed class RewardController: IRewardController
     {
-        private readonly RewardProfile _profile;
-        private readonly AgentModel _agent;
+        private readonly IRewardStrategyRegistry _registry;
+        private readonly AgentFacade _agent;
+        
+        private RewardProfile _profile;
+        private Dictionary<RewardStrategyEventID, RewardEventDefinition> _eventDefinitionsDict;
 
+        public RewardController(IRewardStrategyRegistry registry, AgentFacade agent)
+        {
+            _registry = registry;
+            _agent = agent;
+        }
+
+        public void ApplyProfile(RewardProfile profile)
+        {
+            _profile = profile;
+            _eventDefinitionsDict = profile.EventStrategies.ToDictionary(definition => definition.Strategy);
+        }
+        
+        
         public void Evaluate(RewardContext rewardContext)
         {
             foreach (var definition in _profile.Strategies)
-                definition.Strategy.Calculate(rewardContext, definition.Weight);
+                _registry.GetStrategy(definition.Strategy)
+                    .Calculate(rewardContext, definition.Weight);
         }
 
         public void Handle<TEvent>(TEvent rewardEvent)
         {
-            if(!_profile.EventStrategies.TryGetValue(typeof(TEvent), 
-                   out var strategies))
-                throw new ArgumentException($"Нет стратегий с событием типа: {typeof(TEvent).Name}");
-
-            foreach (var definition in strategies)
+            var strategies = _registry.GetStrategies<TEvent>();
+            foreach (var strategy in strategies)
             {
-                var typedStrategy = definition.Strategy as IRewardEventStrategy<TEvent>;
-                AddReward(typedStrategy.Calculate(rewardEvent, definition.Weight));
+                if(_eventDefinitionsDict.TryGetValue(strategy.ID, out var definition))
+                    AddReward(strategy.Calculate(rewardEvent, definition.Weight));
             }
         }
 

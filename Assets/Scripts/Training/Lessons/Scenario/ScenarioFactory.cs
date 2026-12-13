@@ -9,8 +9,9 @@ namespace Training.Lessons.Scenario
     public class ScenarioFactory: IScenarioFactory
     {
         [Inject] private IScenarioConfigurationRepository _scenarioConfigurationFactory;
+        [Inject] private ScenarioContext _context;
         
-        public IScenario CreateScenario(ScenarioID scenarioID, ScenarioContext context)
+        public IScenario CreateScenario(ScenarioID scenarioID)
         {
             return null;
         }

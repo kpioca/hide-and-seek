@@ -4,7 +4,7 @@ using Training.Lessons.Scenario.Interface;
 
 namespace Training.Lessons.Scenario
 {
-    public class AgentState: IReadOnlyAgentState
+    public class AgentState: IAgentState, IReadOnlyAgentState
     {
         public Guid ID { get; }
         public Team Team { get; }

@@ -4,8 +4,7 @@ using UnityEngine;
 
 namespace Agents
 {
-    public class HiderView: MonoBehaviour, IHiderView
+    public class HiderView: AgentView, IHiderView
     {
-        public EntityFacade Facade { get; private set; }
     }
 }

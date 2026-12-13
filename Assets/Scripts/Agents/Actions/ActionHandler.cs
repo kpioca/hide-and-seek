@@ -1,5 +1,6 @@
 ﻿using Agents.Actions.Interface;
 using Agents.Systems.Interface;
+using MathNet.Numerics;
 using Zenject;
 
 namespace Agents.Actions
@@ -11,9 +12,9 @@ namespace Agents.Actions
         
         public void Execute(AgentAction action)
         {
-            if(action.SpeedMovement > 0.01)
-                _movementController.Move(action.Movement, action.SpeedMovement);
-            _movementController.Rotate(action.RotationY);
+             if(action.SpeedMovement > 0.01 && !action.Movement.sqrMagnitude.AlmostEqual(0))
+                 _movementController.Move(action.Movement, action.SpeedMovement);
+             _movementController.Rotate(action.RotationY);
 
             if (action.GrabActive)
                 _grabSystem.TryGrab();

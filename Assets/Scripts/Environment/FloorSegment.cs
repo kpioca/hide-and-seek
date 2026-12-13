@@ -20,15 +20,7 @@ public class FloorSegment : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if(other.TryGetComponent<SeekerAgent> (out SeekerAgent agent))
-        {
-            agent.AddReward(typeof(FloorSegment), !_isAchieved);
-            if (!_isAchieved)
-            {
-                //Debug.Log("Seeker achieved new floor segment");
-                _isAchieved = true;
-            }
-        }
+        
     }
 
     #region Subscribe Methods
@@ -36,12 +28,10 @@ public class FloorSegment : MonoBehaviour
     protected void SubscribeToGameStart()
     {
         UnSubscribeFromGameStart();
-        AgentModel.GameStarted += OnGameStart;
     }
 
     protected void UnSubscribeFromGameStart()
     {
-        AgentModel.GameStarted -= OnGameStart;
     }
 
     #endregion

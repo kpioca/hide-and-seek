@@ -6,16 +6,17 @@ namespace Agents
 {
     public interface IAgentRegisty
     {
-        IReadOnlyList<EntityFacade> AllSeekerAgents { get; }
-        IReadOnlyList<EntityFacade>  AllHiderAgents { get; }
-        IReadOnlyList<EntityFacade> CurrentHiderAgents { get; }
+        IReadOnlyList<AgentFacade> AllAgents { get; }
+        IReadOnlyList<AgentFacade> AllSeekerAgents { get; }
+        IReadOnlyList<AgentFacade>  AllHiderAgents { get; }
+        IReadOnlyList<AgentFacade> CurrentHiderAgents { get; }
         
         SimpleMultiAgentGroup HiderGroup { get; }
         SimpleMultiAgentGroup SeekerGroup { get; }
 
         void Clear();
-        void RegisterHider(EntityFacade agent);
-        void UnRegisterHider(EntityFacade agent);
-        void RegisterSeeker(EntityFacade agent);
+        void RegisterHider(AgentFacade agent);
+        void UnRegisterHider(AgentFacade agent);
+        void RegisterSeeker(AgentFacade agent);
     }
 }

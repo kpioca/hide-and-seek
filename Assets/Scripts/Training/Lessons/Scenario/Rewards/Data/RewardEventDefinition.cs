@@ -1,13 +1,17 @@
-﻿using Training.Lessons.Rewards.Interface;
+﻿using System;
+using Training.Lessons.Rewards.Enum;
+using Training.Lessons.Rewards.Interface;
+using UnityEngine;
 
 namespace Training.Lessons.Rewards
 {
-    public readonly struct RewardEventDefinition
+    [Serializable]
+    public struct RewardEventDefinition
     {
-        public IRewardEventStrategy Strategy { get; }
-        public float Weight { get; }
+        [field: SerializeField] public RewardStrategyEventID Strategy { get; private set; }
+        [field: SerializeField] public float Weight { get; private set; }
         
-        public RewardEventDefinition(IRewardEventStrategy strategy, float weight)
+        public RewardEventDefinition(RewardStrategyEventID strategy, float weight)
         {
             Strategy = strategy;
             Weight = weight;

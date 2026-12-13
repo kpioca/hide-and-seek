@@ -20,7 +20,7 @@ namespace Training.Environment
         [Inject] private IAgentRegisty _agentRegistry;
         [Inject] private IScenarioFactory _scenarioFactory;
         
-        private ScenarioContext _scenarioContext;
+        [Inject] private ScenarioContext _scenarioContext;
 
         private bool _isFinished;
         public void BeginEpisode()
@@ -49,7 +49,7 @@ namespace Training.Environment
             IScenario scenario;
             try
             {
-                scenario = _scenarioFactory.CreateScenario(scenarioID.Value, _scenarioContext);
+                scenario = _scenarioFactory.CreateScenario(scenarioID.Value);
             }
             catch (Exception e)
             {
