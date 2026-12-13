@@ -3,7 +3,7 @@
     public interface IRewardController
     {
         void ApplyProfile(RewardProfile profile);
-        void Evaluate(RewardContext rewardContext);
+        float Evaluate(RewardContext rewardContext);
         void Handle<TEvent>(TEvent rewardEvent);
         
     }

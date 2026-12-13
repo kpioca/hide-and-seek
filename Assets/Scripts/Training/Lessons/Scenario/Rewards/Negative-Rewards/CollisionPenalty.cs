@@ -8,6 +8,7 @@ namespace Training.Lessons.Rewards.Negative_Rewards
     {
         public Type EventType => typeof(CollisionEvent);
         public RewardStrategyEventID ID => RewardStrategyEventID.CollisionPenalty;
+        public RewardCalculationType CalculationType => RewardCalculationType.Incremental;
 
         public float Calculate(CollisionEvent rewardEvent, float weight)
         {

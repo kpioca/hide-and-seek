@@ -1,6 +1,7 @@
 ﻿using Agents.Actions;
 using Agents.Controller;
 using Agents.Facade;
+using Training.Lessons.Rewards;
 using Training.Lessons.Scenario.Observations;
 using Training.Lessons.Scenario.Observations.Providers;
 using UnityEngine;
@@ -16,10 +17,9 @@ namespace Agents.DI
         public override void InstallBindings()
         {
             BindObservations();
-            Container.BindInterfacesAndSelfTo<MovementController>().AsSingle();
+            BindRewards();
+            BindActions();
             Container.BindInterfacesAndSelfTo<SeekerVisionSystem>().FromInstance(_visionSystem).AsSingle().NonLazy();
-            Container.BindInterfacesAndSelfTo<AgentGrabSystem>().AsSingle();
-            Container.BindInterfacesAndSelfTo<ActionHandler>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<AgentModel>().AsSingle();
             Container.BindInterfacesAndSelfTo<SeekerController>().AsSingle();
             Container.BindInterfacesAndSelfTo<SeekerView>().FromInstance(_view).AsSingle();
@@ -30,6 +30,19 @@ namespace Agents.DI
         {
             Container.BindInterfacesAndSelfTo<SelfObservationProvider>().AsSingle();
             Container.BindInterfacesAndSelfTo<ObservationCollector>().AsSingle();
+        }
+
+        private void BindRewards()
+        {
+            Container.BindInterfacesAndSelfTo<RewardContext>().AsSingle().NonLazy();
+            Container.BindInterfacesAndSelfTo<RewardController>().AsSingle();
+        }
+
+        private void BindActions()
+        {
+            Container.BindInterfacesAndSelfTo<MovementController>().AsSingle();
+            Container.BindInterfacesAndSelfTo<AgentGrabSystem>().AsSingle();
+            Container.BindInterfacesAndSelfTo<ActionHandler>().AsSingle().NonLazy();
         }
     }
 }

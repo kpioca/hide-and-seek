@@ -15,14 +15,13 @@ namespace Training.Lessons.Actions
         [SerializeField] private EnumTypeSelector[] _discreteActions;
         
         /// <summary>
-        /// 
+        /// Ограничивает действия только выбранными
         /// </summary>
         /// <param name="mask"></param>
-        /// <typeparam name="BranchesEnum">Перечисление для веток</typeparam>
-        public void WriteMask<BranchesEnum>(IDiscreteActionMask mask) where BranchesEnum : Enum
+        public void WriteMask(IDiscreteActionMask mask)
         {
             // В маске для всех веток должен быть активен хотя бы 1 индекс
-            foreach (var branch in Enum.GetValues(typeof(BranchesEnum)))
+            foreach (var branch in Enum.GetValues(typeof(ActionDiscrete.ID)))
             {
                 mask.SetActionEnabled((int)branch, 0, true);
                 foreach (var actionEnum in _discreteActions)

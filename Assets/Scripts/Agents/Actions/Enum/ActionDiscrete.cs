@@ -1,6 +1,6 @@
 ﻿namespace Agents.Actions.Enum
 {
-    public class ActionHiderDiscrete
+    public class ActionDiscrete
     {
         public enum ID
         {
@@ -23,8 +23,8 @@
             public enum ID
             {
                 None,
-                StartInstallation,
-                EndInstallation
+                Start,
+                End
             }
         }
     }

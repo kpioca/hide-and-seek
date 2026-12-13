@@ -12,5 +12,6 @@ namespace Training.Lessons.Rewards.Interface
     {
         Type EventType { get; }
         RewardStrategyEventID ID { get; }
+        RewardCalculationType CalculationType { get; }
     }
 }

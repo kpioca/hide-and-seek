@@ -1,6 +1,9 @@
 ﻿using System;
+using Agents.Controller.Interface;
 using Agents.Enum;
 using Agents.Interface;
+using Training.Lessons.Actions;
+using Training.Lessons.Rewards;
 using Training.Lessons.Scenario.Interface;
 using Training.Lessons.Scenario.Observations.Data;
 using Training.Lessons.Scenario.Observations.Interface;
@@ -23,6 +26,7 @@ namespace Agents.Facade
         public ICatchable Catchable { get; }
         
         private IObservationCollector _observationCollector;
+        private IAgentController _agentController;
         
         public AgentFacade(Agent agent, ICatchable catchable, IObservationCollector observationCollector,
             Transform transform)
@@ -40,6 +44,11 @@ namespace Agents.Facade
             if(_observationCollector == null) throw new NullReferenceException(nameof(_observationCollector));
             
             _observationCollector.ApplyProfile(profile);
+        }
+
+        public void ApplyRewardProfile(RewardProfile profile)
+        {
+            
         }
 
         public void SetReward(float reward)

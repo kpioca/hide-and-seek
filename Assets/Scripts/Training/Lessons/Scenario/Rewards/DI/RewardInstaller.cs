@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Logging.Interfaces;
 using Training.Lessons.Rewards.Enum;
 using Training.Lessons.Rewards.Interface;
 using Training.Lessons.Rewards.Negative_Rewards;
@@ -34,7 +35,7 @@ namespace Training.Lessons.Rewards.DI
                     { typeof(CollisionEvent), new[] { rewardEventDict[RewardStrategyEventID.CollisionPenalty]} }
                 };
                 
-                return new RewardStrategyRegistry(rewardDict, rewardEventDict, rewardTypeDict);
+                return new RewardStrategyRegistry(ctx.Container.Resolve<ILogger>(), rewardDict, rewardEventDict, rewardTypeDict);
             });
         }
     }
