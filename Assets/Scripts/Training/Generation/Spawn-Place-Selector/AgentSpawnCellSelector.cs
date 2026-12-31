@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Training.Generation.Model;
 using UnityEngine;
@@ -20,10 +20,10 @@ namespace Training.Generation.Spawn_Place_Selector
         private List<Vector2Int> GetAvailableCells(Room room)
         {
             var cells = new List<Vector2Int>();
-            for (int i = 0; i < room.Height; i++)
-                for (int j = 0; j < room.Width; j++)
-                    if((i+j)%2 == 0)
-                        cells.Add(new Vector2Int(i, j));
+            for (int y = 0; y < room.Height; y++)
+                for (int x = 0; x < room.Width; x++)
+                    if ((x + y) % 2 == 0)
+                        cells.Add(new Vector2Int(room.X + x, room.Y + y));
             return cells;
         }
 

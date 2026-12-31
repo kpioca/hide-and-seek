@@ -1,4 +1,5 @@
 using Agents;
+using Systems.Spawn;
 using Systems.Timer;
 using Training.Generation.Spawn_Place_Selector;
 using Training.Lessons.Parameters;
@@ -19,6 +20,7 @@ namespace Training.Environment.DI
             SignalBusInstaller.Install(Container);
             Container.BindInterfacesAndSelfTo<AgentSpawnRoomSelector>().AsSingle();
             Container.BindInterfacesAndSelfTo<AgentSpawnCellSelector>().AsSingle();
+            Container.BindInterfacesAndSelfTo<AgentSpawnFactory>().AsSingle();
             
             Container.BindInterfacesAndSelfTo<EnvironmentController>().FromComponentsInHierarchy().AsSingle();
             Container.BindInterfacesAndSelfTo<AgentRegistry>().AsSingle();
