@@ -1,45 +1,51 @@
 using System;
 using System.Threading;
 using Agents;
+using Agents.Scriptable_Objects;
 using Agents.Systems.Interface;
 using Cysharp.Threading.Tasks;
-using MathNet.Numerics;
 using UnityEngine;
 using Zenject;
 
 public class MovementController : IMovementController
 {
     [Inject] private readonly AgentView _view;
-    [SerializeField] private float _rotationSpeedDegrees = 180f;
+    [Inject] private readonly AgentConfig _agentConfig;
     public Transform Model => _view.transform;
     public Rigidbody Rigidbody => _view.Rigidbody;
 
-    private CancellationTokenSource _cts;
+    private CancellationTokenSource _moveCts;
+    private CancellationTokenSource _rotationCts;
 
     public void Move(Vector2 movement, float speed)
     {
         CancelMove();
-        speed = Mathf.Clamp01(speed);
-        if (speed <= 0f)
+        float maxSpeed = _agentConfig != null ? _agentConfig.MaxSpeedMovement : 0f;
+        float movementSpeed = Mathf.Clamp01(speed) * maxSpeed;
+        if (movement.sqrMagnitude <= 1e-8f || movementSpeed <= 0f || Rigidbody == null)
             return;
-        _cts = new CancellationTokenSource();
-        MoveLoopAsync(movement, speed, _cts.Token).Forget();
+
+        _moveCts = new CancellationTokenSource();
+        Vector3 direction = new Vector3(movement.x, 0f, movement.y).normalized;
+        MoveLoopAsync(direction, movementSpeed, _moveCts.Token).Forget();
     }
 
     public void Rotate(float rotationY)
     {
-        if (Mathf.Approximately(rotationY, 0f))
+        CancelRotation();
+        rotationY = Mathf.Clamp(rotationY, -1f, 1f);
+        float rotationSpeed = _agentConfig != null ? _agentConfig.RotationSpeedDegrees : 0f;
+        if (Mathf.Approximately(rotationY, 0f) || rotationSpeed <= 0f)
             return;
 
-        Model.Rotate(
-            Vector3.up,
-            Mathf.Clamp(rotationY, -1f, 1f) * _rotationSpeedDegrees * Time.fixedDeltaTime,
-            Space.World);
+        _rotationCts = new CancellationTokenSource();
+        RotateLoopAsync(rotationY, rotationSpeed, _rotationCts.Token).Forget();
     }
 
     public void Stop()
     {
         CancelMove();
+        CancelRotation();
         if (Rigidbody != null)
         {
             Rigidbody.linearVelocity = Vector3.zero;
@@ -47,38 +53,56 @@ public class MovementController : IMovementController
         }
     }
 
-    private async UniTaskVoid MoveLoopAsync(Vector2 movement, float speed, CancellationToken cancellationToken)
+    private async UniTaskVoid MoveLoopAsync(
+        Vector3 direction,
+        float speed,
+        CancellationToken cancellationToken)
     {
-        if(movement.sqrMagnitude.AlmostEqual(0)) return;
-        
-        Vector3 direction = new Vector3(movement.x, 0, movement.y).normalized;
-        float remainingDistance = movement.magnitude;
-        
-        while (!cancellationToken.IsCancellationRequested && remainingDistance > 0)
+        while (!cancellationToken.IsCancellationRequested)
         {
-            await UniTask.Yield(PlayerLoopTiming.FixedUpdate, cancellationToken);
-            float step = speed * Time.fixedDeltaTime;
+            await UniTask.Yield(PlayerLoopTiming.FixedUpdate);
+            if (cancellationToken.IsCancellationRequested || Rigidbody == null)
+                break;
 
-            if (step >= remainingDistance)
-            {
-                Rigidbody.MovePosition(Rigidbody.position + direction * remainingDistance);
-                remainingDistance = -1;
-            }
-            else
-            {
-                Rigidbody.MovePosition(Rigidbody.position + direction * step);
-                remainingDistance -= step;
-            }
+            Rigidbody.MovePosition(
+                Rigidbody.position + direction * (speed * Time.fixedDeltaTime));
+        }
+    }
+
+    private async UniTaskVoid RotateLoopAsync(
+        float rotationY,
+        float rotationSpeed,
+        CancellationToken cancellationToken)
+    {
+        while (!cancellationToken.IsCancellationRequested)
+        {
+            await UniTask.Yield(PlayerLoopTiming.FixedUpdate);
+            if (cancellationToken.IsCancellationRequested)
+                break;
+
+            Model.Rotate(
+                Vector3.up,
+                rotationY * rotationSpeed * Time.fixedDeltaTime,
+                Space.World);
         }
     }
 
     private void CancelMove()
     {
-        if (_cts == null)
+        if (_moveCts == null)
             return;
-        _cts.Cancel();
-        _cts.Dispose();
-        _cts = null;
+        _moveCts.Cancel();
+        _moveCts.Dispose();
+        _moveCts = null;
+    }
+
+    private void CancelRotation()
+    {
+        if (_rotationCts == null)
+            return;
+        _rotationCts.Cancel();
+        _rotationCts.Dispose();
+        _rotationCts = null;
     }
 
     #region Subscribe Methods

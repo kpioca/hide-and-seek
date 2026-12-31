@@ -20,3 +20,26 @@ behaviors:
     max_steps: 5.0e6
     time_horizon: 64
     summary_freq: 10000
+environment_parameters:
+  scenario_id:
+    curriculum:
+    - name: seeker_navigation
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 0
+    - name: seeker_navigation_medium
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 1
+    - name: seeker_navigation_large
+      value: 2

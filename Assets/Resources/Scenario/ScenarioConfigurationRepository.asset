@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: ScenarioConfigurationRepository
   m_EditorClassIdentifier: 
   Configurations:
-    keyData: 00000000
+    keyData: 000000000100000002000000
     valueData:
     - {fileID: 11400000, guid: 9a4b32b6ee610c042ac88733529427da, type: 2}
+    - {fileID: 11400000, guid: d274f93ad90c4171b07905f79d8ab9ba, type: 2}
+    - {fileID: 11400000, guid: e863002308c3486593371b0a993af184, type: 2}

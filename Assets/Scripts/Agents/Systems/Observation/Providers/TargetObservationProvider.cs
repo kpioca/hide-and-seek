@@ -40,7 +40,7 @@ namespace Training.Lessons.Scenario.Observations.Providers
             sensor.AddObservation(_activeObservations.Contains(ObservationID.HasActiveTarget) && hasTarget ? 1f : 0f);
             sensor.AddObservation(
                 _activeObservations.Contains(ObservationID.TargetType) && hasTarget
-                    ? (float)ScenarioTargetType.Navigation
+                    ? (float)_context.ActiveTargetType
                     : 0f);
 
             Vector3 localTargetPosition = Vector3.zero;

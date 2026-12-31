@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Agents.Scriptable_Objects
 {
@@ -6,6 +6,7 @@ namespace Agents.Scriptable_Objects
     public class AgentConfig: ScriptableObject
     {
         [field: SerializeField] public float MaxSpeedMovement { get; private set; }
+        [field: SerializeField] public float RotationSpeedDegrees { get; private set; } = 180f;
         [field: SerializeField] public int AmountUsesAbility { get; private set; }
         [field: SerializeField] public float TimeAbilityExecution { get; private set; }
     }

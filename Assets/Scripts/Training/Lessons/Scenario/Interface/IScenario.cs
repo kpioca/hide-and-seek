@@ -1,5 +1,6 @@
 using System;
 using Training.Lessons.Parameters;
+using Training.Lessons.Scenario.Observations.Enum;
 using UnityEngine;
 
 namespace Training.Lessons.Scenario.Interface
@@ -12,6 +13,7 @@ namespace Training.Lessons.Scenario.Interface
     {
         ScenarioConfiguration Configuration { get; }
         bool HasActiveTarget { get; }
+        ScenarioTargetType TargetType { get; }
         Vector3 TargetPosition { get; }
         float TargetReachRadius { get; }
 

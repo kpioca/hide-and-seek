@@ -17,9 +17,9 @@ MonoBehaviour:
   multiUniformSamplers: []
   gaussianSamplers: []
   curriculums:
-  - name: lesson
+  - name: scenario_id
     lessons:
-    - name: base_seek1
+    - name: seeker_navigation
       completionCriteria:
         measure: 1
         behavior: Seek
@@ -28,7 +28,7 @@ MonoBehaviour:
         signalSmoothing: 1
         requireReset: 0
       value: 0
-    - name: base_seek2
+    - name: seeker_navigation_medium
       completionCriteria:
         measure: 1
         behavior: Seek
@@ -37,12 +37,5 @@ MonoBehaviour:
         signalSmoothing: 1
         requireReset: 0
       value: 1
-    - name: base_seek3
-      completionCriteria:
-        measure: 1
-        behavior: Seek
-        threshold: 0.8
-        minLessonLength: 100
-        signalSmoothing: 1
-        requireReset: 0
+    - name: seeker_navigation_large
       value: 2

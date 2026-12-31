@@ -811,8 +811,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _view: {fileID: 7403953094152949962}
-  _visionSystem: {fileID: 0}
-  _agentConfig: {fileID: 0}
+  _visionSystem: {fileID: 3735698674047677096}
+  _agentConfig: {fileID: 11400000, guid: 4e6257ff14284ceaae2b1baf1409ee21, type: 2}
 --- !u!114 &7088855577391921891
 MonoBehaviour:
   m_ObjectHideFlags: 0

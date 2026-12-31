@@ -9,6 +9,7 @@ using Training.Lessons.Parameters;
 using Training.Lessons.Rewards;
 using Training.Lessons.Scenario.Interface;
 using Training.Lessons.Scenario.Observations.Data;
+using Training.Lessons.Scenario.Observations.Enum;
 using UnityEngine;
 using Zenject;
 
@@ -34,6 +35,8 @@ namespace Training.Lessons.Scenario
         public IScenario CurrentScenario { get; private set; }
 
         public bool HasActiveTarget => CurrentScenario != null && CurrentScenario.HasActiveTarget;
+        public ScenarioTargetType ActiveTargetType =>
+            CurrentScenario != null ? CurrentScenario.TargetType : ScenarioTargetType.None;
         public Vector3 ActiveTargetPosition =>
             CurrentScenario != null ? CurrentScenario.TargetPosition : Vector3.zero;
         public float RemainingTimeNormalized

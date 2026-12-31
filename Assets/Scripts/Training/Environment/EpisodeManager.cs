@@ -17,6 +17,8 @@ namespace Training.Environment
 {
     public sealed class EpisodeManager: IEpisodeManager
     {
+        public const string ScenarioIdParameter = "scenario_id";
+
         [Inject] private ILogger _logger;
         [Inject] private EnvironmentController _environmentController;
         [Inject] private IAgentRegisty _agentRegistry;
@@ -74,15 +76,15 @@ namespace Training.Environment
                     : null;
                 if (environmentParameters != null)
                 {
-                    float template = environmentParameters.GetWithDefault(
-                        "template", (float)ScenarioID.SeekerNavigation);
-                    scenarioID = (ScenarioID)Mathf.RoundToInt(template);
+                    float parameterValue = environmentParameters.GetWithDefault(
+                        ScenarioIdParameter, (float)ScenarioID.SeekerNavigation);
+                    scenarioID = (ScenarioID)Mathf.RoundToInt(parameterValue);
                 }
             }
             catch (Exception exception)
             {
                 _logger.LogWarning(this,
-                    $"Параметр среды template недоступен, используется SeekerNavigation: {exception.Message}",
+                    $"Параметр среды {ScenarioIdParameter} недоступен, используется SeekerNavigation: {exception.Message}",
                     Logging.LogTag.AGENT_INFO);
             }
 

@@ -4,6 +4,7 @@ using Logging.Interfaces;
 using Training.Lessons.Parameters;
 using Training.Lessons.Rewards.Events;
 using Training.Lessons.Scenario.Interface;
+using Training.Lessons.Scenario.Observations.Enum;
 using Training.Lessons.Scenario.Result_Evaluator;
 using Training.Lessons.Scenario.Termination.Interface;
 using Training.Lessons.Scenario.Termination_Conditions;
@@ -28,6 +29,8 @@ namespace Training.Lessons.Scenario.Scenaries.Seeker
 
         public ScenarioConfiguration Configuration { get; }
         public bool HasActiveTarget => _started && !_reached;
+        public ScenarioTargetType TargetType =>
+            HasActiveTarget ? ScenarioTargetType.Navigation : ScenarioTargetType.None;
         public Vector3 TargetPosition { get; private set; }
         public float TargetReachRadius => Configuration.TargetReachRadius;
 

@@ -30,7 +30,9 @@ namespace Training.Lessons.Scenario
             configuration.Validate();
             IScenario scenario = scenarioID switch
             {
-                ScenarioID.SeekerNavigation => new SeekerNavigationScenario(
+                ScenarioID.SeekerNavigation or
+                ScenarioID.SeekerNavigationMedium or
+                ScenarioID.SeekerNavigationLarge => new SeekerNavigationScenario(
                     configuration, _context, _rewardEvents, _logger),
                 _ => throw new NotSupportedException(
                     $"Сценарий [{scenarioID}] не поддерживается ScenarioFactory.")
