@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Training.Generation.Interface;
 using UnityEngine;
@@ -9,6 +9,7 @@ namespace Training.Generation.Model
     {
         public GridRect GridRect { get; private set; }
         public float GridCellSpacing { get; private set; }
+        public Vector3 Origin { get; private set; }
         private readonly HashSet<Vector2Int> _occupied = new();
         public IReadOnlyCollection<Vector2Int> OccupiedCells => _occupied;
 
@@ -23,6 +24,18 @@ namespace Training.Generation.Model
         {
             Clear();
             GridRect = gridRect;
+        }
+        public void SetOrigin(Vector3 origin)
+        {
+            Origin = origin;
+        }
+        public Vector3 GetWorldFloorPosition(Vector2Int cell)
+        {
+            return GetWorldFloorPosition(GetScaledFloorCell(cell));
+        }
+        public Vector3 GetWorldFloorPosition(Vector2 scaledFloor)
+        {
+            return new Vector3(Origin.x + scaledFloor.x, Origin.y, Origin.z + scaledFloor.y);
         }
         public bool IsOccupied(Vector2Int position) => _occupied.Contains(position);
         

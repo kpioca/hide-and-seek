@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Training.Generation.Model;
 using UnityEngine;
 
@@ -12,7 +12,7 @@ namespace Training.Generation.Grid_Builders
             foreach (var floor in gridMap.GetScaledFloorCells())
                 _floors.Add(
                     Object.Instantiate(
-                        floorPrefab, new Vector3(floor.x, 0, floor.y),  Quaternion.identity
+                        floorPrefab, gridMap.GetWorldFloorPosition(floor), Quaternion.identity
                         )
                     );
         }

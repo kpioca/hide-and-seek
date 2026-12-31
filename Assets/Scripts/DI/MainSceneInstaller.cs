@@ -1,6 +1,4 @@
 using Logging;
-using Training.Lessons.Rewards;
-using Training.Lessons.Rewards.DI;
 using Utilities;
 using Zenject;
 
@@ -12,7 +10,6 @@ namespace DI
         {
             Container.BindInterfacesAndSelfTo<Logger>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<Utilities.PrefabInstantiator>().AsSingle().NonLazy();
-            RewardInstaller.Install(Container);
         }
     }
 }

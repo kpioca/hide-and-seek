@@ -6,31 +6,40 @@ using Training.Generation.Model;
 using Training.Generation.Spawn_Place_Selector;
 using Training.Lessons.Parameters;
 using UnityEngine;
+using Zenject;
 
 namespace Systems.Spawn
 {
     /// <summary>
-    /// Фабрика спавна агентов. Позиция ищущего выбирается селектором клеток из Spawn-Place-Selector.
+    /// Фабрика спавна агентов конкретной среды. Позиция ищущего выбирается селектором клеток
+    /// из Spawn-Place-Selector, а сам агент создаётся из префаба внутри контейнера среды.
     /// Выбор комнаты через IAgentSpawnRoomSelector пока не подключён: навигация использует одну комнату.
     /// </summary>
     public sealed class AgentSpawnFactory : IAgentSpawnFactory
     {
         private const int SeekerSpawnAmount = 1;
 
-        private readonly SeekerView _seeker;
+        private readonly SeekerView _seekerPrefab;
+        private readonly Transform _environmentRoot;
+        private readonly DiContainer _container;
         private readonly IAgentSpawnCellSelector _spawnCellSelector;
         private readonly GridMap _gridMap;
         private readonly RoomMap _roomMap;
         private readonly IAgentRegisty _agentRegistry;
+        private SeekerView _seeker;
 
         public AgentSpawnFactory(
-            SeekerView seeker,
+            SeekerView seekerPrefab,
+            Transform environmentRoot,
+            DiContainer container,
             IAgentSpawnCellSelector spawnCellSelector,
             GridMap gridMap,
             RoomMap roomMap,
             IAgentRegisty agentRegistry)
         {
-            _seeker = seeker ?? throw new ArgumentNullException(nameof(seeker));
+            _seekerPrefab = seekerPrefab ?? throw new ArgumentNullException(nameof(seekerPrefab));
+            _environmentRoot = environmentRoot ?? throw new ArgumentNullException(nameof(environmentRoot));
+            _container = container ?? throw new ArgumentNullException(nameof(container));
             _spawnCellSelector = spawnCellSelector
                 ?? throw new ArgumentNullException(nameof(spawnCellSelector));
             _gridMap = gridMap ?? throw new ArgumentNullException(nameof(gridMap));
@@ -47,12 +56,22 @@ namespace Systems.Spawn
             Vector2 spawnFloor = _spawnCellSelector
                 .GetSpawnPositions(spawnRoom, _gridMap, SeekerSpawnAmount)
                 .First();
-            Vector3 spawnPosition = new(
-                spawnFloor.x,
-                _seeker.transform.position.y,
-                spawnFloor.y);
+            Vector3 spawnPosition = _gridMap.GetWorldFloorPosition(spawnFloor);
+            spawnPosition.y = _gridMap.Origin.y + _seekerPrefab.transform.position.y;
 
-            _seeker.transform.SetPositionAndRotation(spawnPosition, Quaternion.identity);
+            if (_seeker == null)
+            {
+                _seeker = _container.InstantiatePrefabForComponent<SeekerView>(
+                    _seekerPrefab,
+                    spawnPosition,
+                    Quaternion.identity,
+                    _environmentRoot);
+            }
+            else
+            {
+                _seeker.transform.SetPositionAndRotation(spawnPosition, Quaternion.identity);
+            }
+
             if (_seeker.Rigidbody != null)
             {
                 _seeker.Rigidbody.position = spawnPosition;

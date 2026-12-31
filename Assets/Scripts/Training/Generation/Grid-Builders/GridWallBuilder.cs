@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Training.Generation.Model;
 using UnityEngine;
 
@@ -45,8 +45,8 @@ namespace Training.Generation.Grid_Builders
                 _walls.Add(
                     Object.Instantiate(
                         wallPrefab.gameObject,
-                    new Vector3(scaledCellPos.x, 0, scaledCellPos.y) +
-                        new Vector3(offset.x, 0, offset.y), 
+                        gridMap.GetWorldFloorPosition(scaledCellPos) +
+                        new Vector3(offset.x, 0, offset.y),
                         Quaternion.Euler(_wallDirections[direction].rotation))
                     );
                 return true;

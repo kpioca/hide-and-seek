@@ -45,6 +45,7 @@ namespace Training.Generation
             Clear();
             var bounds = new GridRect(0, 0, width, height);
             _gridMap.Initialize(bounds);
+            _gridMap.SetOrigin(transform.position);
             _gridMap.Occupy(bounds.GetGridCells());
             
             _gridFloorBuilder.Build(_gridMap, _floorPrefab);
@@ -52,6 +53,7 @@ namespace Training.Generation
         }
         public void GenerateMap(MapGenerationSettings settings)
         {
+            _gridMap.SetOrigin(transform.position);
             for (int i = 0; i < _generationAttempts; i++)
             {
                 Clear();
@@ -88,6 +90,7 @@ namespace Training.Generation
             Clear();
             var bounds = new GridRect(0, 0, settings.Width, settings.Height);
             _gridMap.Initialize(bounds);
+            _gridMap.SetOrigin(transform.position);
             _gridMap.Occupy(bounds.GetGridCells());
             _roomMap.Initialize(
                 new List<Room> { new Room(bounds) },

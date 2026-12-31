@@ -22,9 +22,17 @@ namespace Training.Environment
         [Inject] private GridMap _gridMap;
         [Inject] private ScenarioContext _scenarioContext;
         [Inject] private IAgentSpawnFactory _agentSpawnFactory;
+        [Inject] private IEpisodeManager _episodeManager;
         [Inject] private ILogger _logger;
         
         private bool _isEpisodeRunning;
+
+        private void Start()
+        {
+            // Агента больше нет на сцене, поэтому первый эпизод запускает сама среда.
+            // Следующие эпизоды по-прежнему открываются через OnEpisodeBegin агента.
+            _episodeManager.BeginEpisode();
+        }
 
         public void BeginEpisode(IScenario scenario)
         {
@@ -65,8 +73,8 @@ namespace Training.Environment
                 throw new InvalidOperationException(
                     "Выбранная клетка цели не входит в проходимую область карты.");
 
-            Vector2 targetFloor = _gridMap.GetScaledFloorCell(targetCell);
-            return new Vector3(targetFloor.x, spawnPosition.y, targetFloor.y);
+            Vector3 targetFloor = _gridMap.GetWorldFloorPosition(targetCell);
+            return new Vector3(targetFloor.x, spawnPosition.y, targetFloor.z);
         }
 
         public void EndEpisode()

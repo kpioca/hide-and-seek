@@ -80,6 +80,7 @@ GameObject:
   - component: {fileID: 1890000000000000001}
   - component: {fileID: 7088855577391921891}
   - component: {fileID: 3735698674047677096}
+  - component: {fileID: 622780577332939772}
   m_Layer: 0
   m_Name: Seeker
   m_TagString: Seeker
@@ -243,7 +244,7 @@ MonoBehaviour:
     m_ActionSpec:
       m_NumContinuousActions: 4
       BranchSizes: 03000000
-    VectorActionSize: 04000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -268,6 +269,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0e4700335d04949a6fcd5728585bd8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  agentParameters:
+    maxStep: 0
+  hasUpgradedFromAgentParameters: 1
+  MaxStep: 0
   <Model>k__BackingField: {fileID: 8417063136742457224}
   <Rigidbody>k__BackingField: {fileID: 8756845279255375092}
   <RaySensor>k__BackingField: {fileID: 4159651874446538039}
@@ -315,3 +320,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _raySensor: {fileID: 4159651874446538039}
+--- !u!114 &622780577332939772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5258983377748969437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08eca9f7688a0a24685b89133b020c8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _scriptableObjectInstallers: []
+  _monoInstallers:
+  - {fileID: 1890000000000000001}
+  _installerPrefabs: []
+  _autoRun: 1
+  _kernel: {fileID: 0}
