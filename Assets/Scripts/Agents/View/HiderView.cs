@@ -1,4 +1,4 @@
-﻿using Agents.Actions.Enum;
+using Agents.Actions.Enum;
 using Agents.Agents;
 using Agents.Facade;
 using Unity.MLAgents.Actuators;
@@ -10,7 +10,7 @@ namespace Agents
     {
         public override void WriteDiscreteActionMask(IDiscreteActionMask actionMask)
         {
-            _scenarioContext.ActionProfile.WriteMask(actionMask);
+            _scenarioContext.ActionProfile?.WriteMask(actionMask);
         }
     }
 }

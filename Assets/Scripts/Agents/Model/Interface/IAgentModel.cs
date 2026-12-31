@@ -1,8 +1,9 @@
-﻿using UniRx;
+using UniRx;
+using Training.Lessons.Scenario.Interface;
 
 namespace Agents.Model.Interface
 {
-    public interface IAgentModel
+    public interface IAgentModel : IAgentState
     {
         public IReadOnlyReactiveProperty<float> Speed { get; }
         public IReadOnlyReactiveProperty<float> MaxSpeed { get; }

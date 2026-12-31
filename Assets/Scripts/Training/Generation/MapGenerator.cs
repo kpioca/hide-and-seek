@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 using Training.Generation.Binary_Space_Partitioning.Interface;
@@ -58,7 +58,7 @@ namespace Training.Generation
                 
                 if (settings.GenerateOneRoom)
                 {
-                    GenerateRoom(_width, _height);
+                    GenerateOneRoom(settings);
                     break;
                 }
                 
@@ -81,6 +81,20 @@ namespace Training.Generation
                 _gridWallBuilder.Build(_gridMap, _wallPrefab);
                 break;
             }
+        }
+
+        private void GenerateOneRoom(MapGenerationSettings settings)
+        {
+            Clear();
+            var bounds = new GridRect(0, 0, settings.Width, settings.Height);
+            _gridMap.Initialize(bounds);
+            _gridMap.Occupy(bounds.GetGridCells());
+            _roomMap.Initialize(
+                new List<Room> { new Room(bounds) },
+                new List<ConnectionRoom>(),
+                new List<GridPath>());
+            _gridFloorBuilder.Build(_gridMap, _floorPrefab);
+            _gridWallBuilder.Build(_gridMap, _wallPrefab);
         }
         [ContextMenu("Generate Room")]
         public void GenerateRoom()

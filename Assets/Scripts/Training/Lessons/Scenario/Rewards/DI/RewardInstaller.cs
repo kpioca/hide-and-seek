@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Logging.Interfaces;
 using Training.Lessons.Rewards.Enum;
@@ -23,16 +23,18 @@ namespace Training.Lessons.Rewards.DI
                     { RewardStrategyID.StuckPenalty, new StuckPenalty() }
                 };
 
+                var targetReachedReward = new TargetReachedReward();
+                var collisionPenalty = new CollisionPenalty();
                 Dictionary<RewardStrategyEventID, IRewardEventStrategy> rewardEventDict = new()
                 {
-                    { RewardStrategyEventID.TargetReached, new TargetReachedReward() },
-                    { RewardStrategyEventID.CollisionPenalty, new CollisionPenalty() }
+                    { RewardStrategyEventID.TargetReached, targetReachedReward },
+                    { RewardStrategyEventID.CollisionPenalty, collisionPenalty }
                 };
 
-                Dictionary<Type, IReadOnlyList<IRewardEventStrategy>> rewardTypeDict = new()
+                Dictionary<Type, object> rewardTypeDict = new()
                 {
-                    { typeof(TargetReachedEvent), new[] { rewardEventDict[RewardStrategyEventID.TargetReached]}},
-                    { typeof(CollisionEvent), new[] { rewardEventDict[RewardStrategyEventID.CollisionPenalty]} }
+                    { typeof(TargetReachedEvent), new IRewardEventStrategy<TargetReachedEvent>[] { targetReachedReward } },
+                    { typeof(CollisionEvent), new IRewardEventStrategy<CollisionEvent>[] { collisionPenalty } }
                 };
                 
                 return new RewardStrategyRegistry(ctx.Container.Resolve<ILogger>(), rewardDict, rewardEventDict, rewardTypeDict);

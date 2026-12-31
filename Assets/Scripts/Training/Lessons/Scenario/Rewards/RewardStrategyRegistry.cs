@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Logging.Interfaces;
 using Training.Lessons.Rewards.Enum;
@@ -11,12 +11,12 @@ namespace Training.Lessons.Rewards
         private readonly ILogger _logger;
         private readonly IReadOnlyDictionary<RewardStrategyID, IRewardStrategy> _strategies;
         private readonly IReadOnlyDictionary<RewardStrategyEventID, IRewardEventStrategy> _eventStrategies;
-        private readonly IReadOnlyDictionary<Type, IReadOnlyList<IRewardEventStrategy>> _eventTypeDictionary;
+        private readonly IReadOnlyDictionary<Type, object> _eventTypeDictionary;
 
         public RewardStrategyRegistry(ILogger logger,
             IReadOnlyDictionary<RewardStrategyID, IRewardStrategy> strategies, 
             IReadOnlyDictionary<RewardStrategyEventID, IRewardEventStrategy> eventStrategies, 
-            IReadOnlyDictionary<Type, IReadOnlyList<IRewardEventStrategy>> eventTypeDictionary)
+            IReadOnlyDictionary<Type, object> eventTypeDictionary)
         {
             _logger = logger;
             _strategies = strategies;
@@ -57,9 +57,11 @@ namespace Training.Lessons.Rewards
                 _logger.LogError(this, "Event Type Dictionary is null");
                 return null;
             }
-            if (_eventTypeDictionary.TryGetValue(typeof(TEvent), out var strategies))
-                return (IEnumerable<IRewardEventStrategy<TEvent>>)strategies;
-            _logger.LogError(this, $"Событийная стратегия с событием [{typeof(TEvent)}] не найдена");
+            if (_eventTypeDictionary.TryGetValue(typeof(TEvent), out var strategies) &&
+                strategies is IEnumerable<IRewardEventStrategy<TEvent>> typedStrategies)
+                return typedStrategies;
+
+            _logger.LogError(this, $"Событийная стратегия для [{typeof(TEvent)}] отсутствует или имеет неверный тип");
             return null;
         }
     }

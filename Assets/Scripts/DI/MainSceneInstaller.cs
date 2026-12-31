@@ -1,6 +1,7 @@
-﻿using Logging;
+using Logging;
 using Training.Lessons.Rewards;
 using Training.Lessons.Rewards.DI;
+using Utilities;
 using Zenject;
 
 namespace DI
@@ -10,7 +11,7 @@ namespace DI
         public override void InstallBindings()
         {
             Container.BindInterfacesAndSelfTo<Logger>().AsSingle().NonLazy();
-            Container.BindInterfacesAndSelfTo<PrefabInstantiator>().AsSingle().NonLazy();
+            Container.BindInterfacesAndSelfTo<Utilities.PrefabInstantiator>().AsSingle().NonLazy();
             RewardInstaller.Install(Container);
         }
     }

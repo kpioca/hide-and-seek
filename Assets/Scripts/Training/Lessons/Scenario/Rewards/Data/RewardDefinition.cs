@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Training.Lessons.Rewards
 {
+    /// <summary>
+    /// ID и вес награды, которая дается каждый шаг (вес - значение награды)
+    /// </summary>
     [Serializable]
     public struct RewardDefinition
     {

@@ -10,6 +10,7 @@ using Zenject;
 public class MovementController : IMovementController
 {
     [Inject] private readonly AgentView _view;
+    [SerializeField] private float _rotationSpeedDegrees = 180f;
     public Transform Model => _view.transform;
     public Rigidbody Rigidbody => _view.Rigidbody;
 
@@ -18,13 +19,32 @@ public class MovementController : IMovementController
     public void Move(Vector2 movement, float speed)
     {
         CancelMove();
+        speed = Mathf.Clamp01(speed);
+        if (speed <= 0f)
+            return;
         _cts = new CancellationTokenSource();
         MoveLoopAsync(movement, speed, _cts.Token).Forget();
     }
 
     public void Rotate(float rotationY)
     {
-        Model.rotation = Quaternion.Euler(new Vector3(0, rotationY, 0));
+        if (Mathf.Approximately(rotationY, 0f))
+            return;
+
+        Model.Rotate(
+            Vector3.up,
+            Mathf.Clamp(rotationY, -1f, 1f) * _rotationSpeedDegrees * Time.fixedDeltaTime,
+            Space.World);
+    }
+
+    public void Stop()
+    {
+        CancelMove();
+        if (Rigidbody != null)
+        {
+            Rigidbody.linearVelocity = Vector3.zero;
+            Rigidbody.angularVelocity = Vector3.zero;
+        }
     }
 
     private async UniTaskVoid MoveLoopAsync(Vector2 movement, float speed, CancellationToken cancellationToken)
@@ -54,8 +74,11 @@ public class MovementController : IMovementController
 
     private void CancelMove()
     {
-        _cts?.Cancel();
-        _cts?.Dispose();
+        if (_cts == null)
+            return;
+        _cts.Cancel();
+        _cts.Dispose();
+        _cts = null;
     }
 
     #region Subscribe Methods

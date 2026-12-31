@@ -1,4 +1,4 @@
-﻿using Training.Generation.Binary_Space_Partitioning;
+using Training.Generation.Binary_Space_Partitioning;
 using Training.Generation.Binary_Space_Partitioning.Interface;
 using Training.Generation.Connection_Generator;
 using Training.Generation.Corridor_Generator;
@@ -20,6 +20,7 @@ namespace Training.Generation.DI
             Container.BindInterfacesAndSelfTo<BSPRoomGenerator>().AsSingle();
             Container.BindInterfacesAndSelfTo<ConnectionPointSelector>().AsSingle();
             Container.BindInterfacesAndSelfTo<BSPConnectionGenerator>().AsSingle();
+            Container.BindInterfacesAndSelfTo<ExtraConnectionGenerator>().AsSingle();
             Container.BindInterfacesAndSelfTo<GridMap>().AsSingle().WithArguments(2.5f);
             Container.BindInterfacesAndSelfTo<RoomMap>().AsSingle();
             Container.BindInterfacesAndSelfTo<GridPathValidator>().AsSingle();

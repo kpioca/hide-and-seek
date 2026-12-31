@@ -13,11 +13,43 @@ MonoBehaviour:
   m_Name: ScenarioConfiguration
   m_EditorClassIdentifier: 
   <ObservationProfile>k__BackingField:
-    _observations: 
+    _observations:
+    - 0
+    - 1
+    - 4
+    - 6
+    - 7
   <ActionProfile>k__BackingField:
-    _discreteActions:
-    - _assemblyQualifiedName: Agents.Actions.Enum.ActionHiderDiscrete+Ability+ID,
-        Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    - _assemblyQualifiedName: Agents.Actions.Enum.ActionHiderDiscrete+Ability+ID,
-        Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-  <DurationEpisode>k__BackingField: 0
+    _discreteActions: []
+  <RewardProfile>k__BackingField:
+    _strategies:
+    - <StrategyID>k__BackingField: 0
+      <Weight>k__BackingField: 0.1
+    - <StrategyID>k__BackingField: 1
+      <Weight>k__BackingField: -0.001
+    _eventStrategies:
+    - <Strategy>k__BackingField: 0
+      <Weight>k__BackingField: 1
+    - <Strategy>k__BackingField: 1
+      <Weight>k__BackingField: -0.1
+  <AgentParameters>k__BackingField:
+    <AmountSeekers>k__BackingField: 1
+    <AmountHiders>k__BackingField: 0
+    <RayLength>k__BackingField: 6
+    <RayAngle>k__BackingField: 90
+    <RayCount>k__BackingField: 5
+  <MapGenerationSettings>k__BackingField:
+    <Width>k__BackingField: 12
+    <Height>k__BackingField: 12
+    <GenerateOneRoom>k__BackingField: 1
+    <MinPartitionSize>k__BackingField: 10
+    <RoomPadding>k__BackingField: 1
+    <MaxDepth>k__BackingField: 8
+    <CorridorWidth>k__BackingField: 1
+    <SquareRooms>k__BackingField: 0
+    <GenerateExtraConnections>k__BackingField: 0
+    <Seed>k__BackingField: 0
+  <SpawnRoomSettings>k__BackingField:
+    _minRoomSize: 5
+  <DurationEpisode>k__BackingField: 60
+  <TargetReachRadius>k__BackingField: 0.75

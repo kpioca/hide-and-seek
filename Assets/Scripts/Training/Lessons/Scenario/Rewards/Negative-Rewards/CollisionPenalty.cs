@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Training.Lessons.Rewards.Enum;
 using Training.Lessons.Rewards.Interface;
 
@@ -12,7 +12,7 @@ namespace Training.Lessons.Rewards.Negative_Rewards
 
         public float Calculate(CollisionEvent rewardEvent, float weight)
         {
-            throw new NotImplementedException();
+            return weight;
         }
     }
 }

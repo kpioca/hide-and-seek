@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using UniRx;
+using UnityEngine;
 
 namespace Systems.Timer
 {
-    public class TimerModel
+    public class TimerModel : ITimerModel
     {
         private readonly ReactiveProperty<float> _currentTime = new();
         public IReadOnlyReactiveProperty<float> CurrentTimeReactive => _currentTime;
@@ -11,17 +12,10 @@ namespace Systems.Timer
         public float CurrentTime
         {
             get => _currentTime.Value;
-            private set
-            {
-                if (value <= 0)
-                {
-                    _currentTime.Value = 0;
-                    TimeExpired?.Invoke();
-                    return;
-                }
-                _currentTime.Value = value;
-            }
+            set => _currentTime.Value = Mathf.Max(0f, value);
         }
+
+        public void SetTime(float time) => CurrentTime = time;
 
         #region Events
 

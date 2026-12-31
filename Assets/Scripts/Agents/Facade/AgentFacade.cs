@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using Agents.Controller.Interface;
-using Agents.Enum;
-using Agents.Interface;
+using Logging;
 using Training.Lessons.Actions;
 using Training.Lessons.Rewards;
 using Training.Lessons.Scenario.Interface;
@@ -9,46 +8,59 @@ using Training.Lessons.Scenario.Observations.Data;
 using Training.Lessons.Scenario.Observations.Interface;
 using Unity.MLAgents;
 using UnityEngine;
+using Zenject;
+using ILogger = Logging.Interfaces.ILogger;
 
 namespace Agents.Facade
 {
-    public class AgentFacade: IAgentState
+    public class AgentFacade
     {
-        public Guid ID { get; }
-        public Team Team { get; }
-        public bool IsAlive { get; set; }
-        public bool IsTargetReached { get; set; }
-        public int AmountReachedTargets { get; set; }
-        
         public Transform Transform { get; }
         
         public Agent Agent { get; }
-        public ICatchable Catchable { get; }
+
+        /// <summary>
+        /// Сценарий хранит состояние в модели агента; фасад только предоставляет к нему доступ.
+        /// </summary>
+        public IAgentState State => _agentController.State;
+        public Guid ID => State.ID;
         
-        private IObservationCollector _observationCollector;
-        private IAgentController _agentController;
+        private readonly IObservationCollector _observationCollector;
+        private readonly IAgentController _agentController;
+
+        [Inject] private readonly ILogger _logger;
         
-        public AgentFacade(Agent agent, ICatchable catchable, IObservationCollector observationCollector,
-            Transform transform)
+        public AgentFacade(Agent agent, IAgentController agentController, IObservationCollector observationCollector)
         {
-            ID = Guid.NewGuid();
             Agent = agent;
-            Catchable = catchable;
+            _agentController = agentController;
             _observationCollector = observationCollector;
-            
-            Transform = transform;
+            Transform = agent.transform;
         }
 
         public void ApplyObservationProfile(ObservationProfile profile)
         {
-            if(_observationCollector == null) throw new NullReferenceException(nameof(_observationCollector));
-            
+            if (_observationCollector == null)
+            {
+                _logger.LogError(this, "Observation Collector is null", LogTag.AGENT_INFO);
+                return;
+            }
             _observationCollector.ApplyProfile(profile);
         }
 
         public void ApplyRewardProfile(RewardProfile profile)
         {
-            
+            if (_agentController == null)
+            {
+                _logger.LogError(this, "Agent Controller is null", LogTag.AGENT_INFO);
+                return;
+            }
+            _agentController.ApplyRewardProfile(profile);
+        }
+
+        public void ResetForEpisode()
+        {
+            _agentController.ResetForEpisode();
         }
 
         public void SetReward(float reward)

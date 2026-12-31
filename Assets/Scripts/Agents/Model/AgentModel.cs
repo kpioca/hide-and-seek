@@ -1,12 +1,25 @@
+using System;
 using System.Collections.Generic;
+using Agents.Enum;
 using Agents.Model.Interface;
 using Agents.Scriptable_Objects;
 using Assets.Scripts.Gameplay.Characteristics;
 using Gameplay.Characteristics;
+using Training.Lessons.Scenario.Interface;
 using UniRx;
 
 public class AgentModel: IAgentModel
 {
+    #region Episode state
+
+    public Guid ID { get; }
+    public Team Team { get; }
+    public bool IsAlive { get; private set; }
+    public bool IsTargetReached { get; private set; }
+    public int AmountReachedTargets { get; private set; }
+
+    #endregion
+
     #region Stats
 
     private Dictionary<StatTypeNum, StatNum> _statsNum = new();
@@ -20,9 +33,33 @@ public class AgentModel: IAgentModel
     
     #endregion
     
-    public AgentModel(AgentConfig config)
+    public AgentModel(AgentConfig config, Team team)
     {
+        ID = Guid.NewGuid();
+        Team = team;
+        Reset();
         InitializeStats(config);
+    }
+
+    public void Reset()
+    {
+        IsAlive = true;
+        IsTargetReached = false;
+        AmountReachedTargets = 0;
+    }
+
+    public void MarkTargetReached()
+    {
+        if (IsTargetReached)
+            return;
+
+        IsTargetReached = true;
+        AmountReachedTargets++;
+    }
+
+    public void MarkCaught()
+    {
+        IsAlive = false;
     }
     
     private void InitializeStats(AgentConfig config)

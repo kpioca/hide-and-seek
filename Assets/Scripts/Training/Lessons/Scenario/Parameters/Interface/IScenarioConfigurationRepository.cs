@@ -1,10 +1,13 @@
-﻿using System.Collections.Generic;
 using Training.Lessons.Scenario.Enum;
 
 namespace Training.Lessons.Parameters.Interface
 {
+    /// <summary>
+    ///
+    /// </summary>
     public interface IScenarioConfigurationRepository
     {
-        //Dictionary<ScenarioID, ScenarioConfiguration> Configurations { get; }
+        ScenarioConfiguration Get(ScenarioID scenarioID);
+        bool TryGet(ScenarioID scenarioID, out ScenarioConfiguration configuration);
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Agents.Agents;
 using Settings;
 using UnityEngine;
@@ -9,7 +9,6 @@ namespace Agents
     public class AgentGrabSystem: IAgentGrabSystem
     {
         [Inject] private readonly IAgentView _view;
-        [Inject] private readonly AgentSettings _agentSettings;
         
         private float _grabRange = 1.5f;
         
@@ -19,7 +18,7 @@ namespace Agents
         {
             if (_grabbedObj != null) return false;
             RaycastHit hit;
-            if (Physics.Raycast(_view.Facade.Transform.position, _view.Facade.Transform.forward, out hit, _grabRange, _agentSettings.GrabLayer) &&
+            if (Physics.Raycast(_view.Facade.Transform.position, _view.Facade.Transform.forward, out hit, _grabRange) &&
                 hit.collider.TryGetComponent(out InteractableObject interactable))
             {
                 if (interactable.StartMove(_view))

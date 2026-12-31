@@ -1,41 +1,52 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using Agents.Facade;
 using Logging;
 using Logging.Interfaces;
-using MathNet.Numerics;
 using Training.Lessons.Rewards.Enum;
 using Training.Lessons.Rewards.Interface;
+using Training.Lessons.Scenario.Interface;
 
 namespace Training.Lessons.Rewards
 {
+    /// <summary>
+    /// Обработка событийных стратегий наград, вычисление наград за текущий шаг
+    /// </summary>
     public sealed class RewardController: IRewardController
     {
         private readonly IRewardStrategyRegistry _registry;
-        private readonly AgentFacade _agent;
+        private readonly IRewardReceiver _rewardReceiver;
+        private readonly IAgentState _agentState;
         private readonly ILogger _logger;
         
         private RewardProfile _profile;
-        private Dictionary<RewardStrategyEventID, RewardEventDefinition> _eventDefinitionsDict;
+        private Dictionary<RewardStrategyEventID, RewardEventDefinition> _eventDefinitionsDict = new();
 
-        public RewardController(IRewardStrategyRegistry registry, ILogger logger, AgentFacade agent)
+        public RewardController(
+            IRewardStrategyRegistry registry,
+            ILogger logger,
+            IRewardReceiver rewardReceiver,
+            IAgentState agentState)
         {
             _registry = registry;
             _logger = logger;
-            _agent = agent;
+            _rewardReceiver = rewardReceiver;
+            _agentState = agentState;
         }
 
         public void ApplyProfile(RewardProfile profile)
         {
             _profile = profile;
-            _eventDefinitionsDict = profile.EventStrategies.ToDictionary(definition => definition.Strategy);
+            _eventDefinitionsDict = profile?.EventStrategies?
+                .GroupBy(definition => definition.Strategy)
+                .ToDictionary(group => group.Key, group => group.First())
+                ?? new Dictionary<RewardStrategyEventID, RewardEventDefinition>();
         }
         
         
         public float Evaluate(RewardContext rewardContext)
         {
-            if (_profile.Strategies == null)
+            if (_profile == null || _profile.Strategies == null)
             {
                 _logger.LogWarning(this, "Стратегий для наград не обнаружено!", LogTag.AGENT_INFO);
                 return 0;
@@ -57,9 +68,21 @@ namespace Training.Lessons.Rewards
 
         public void Handle<TEvent>(TEvent rewardEvent)
         {
-            var strategies = _registry.GetStrategies<TEvent>()
+            if (rewardEvent is IAgentRewardEvent agentEvent &&
+                agentEvent.AgentId != Guid.Empty &&
+                agentEvent.AgentId != _agentState.ID)
+                return;
+
+            var registeredStrategies = _registry.GetStrategies<TEvent>();
+            if (registeredStrategies == null)
+                return;
+
+            var strategies = registeredStrategies
                 .OrderBy(strategy => strategy.CalculationType)
                 .ToList();
+            if (strategies.Count == 0)
+                return;
+
             foreach (var strategy in strategies)
             {
                 if (_eventDefinitionsDict.TryGetValue(strategy.ID, out var definition))
@@ -74,13 +97,13 @@ namespace Training.Lessons.Rewards
 
         private void AddReward(float reward)
         {
-            if(!reward.AlmostEqual(0, 1e-2))
-                _agent.AddReward(reward);
+            if (Math.Abs(reward) > float.Epsilon)
+                _rewardReceiver.AddReward(reward);
         }
 
         private void SetReward(float reward)
         {
-            _agent.SetReward(reward);
+            _rewardReceiver.SetReward(reward);
         }
     }
 }

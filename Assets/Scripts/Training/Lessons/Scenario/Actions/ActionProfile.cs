@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Agents.Actions.Enum;
@@ -9,6 +9,9 @@ using UnityEngine;
 
 namespace Training.Lessons.Actions
 {
+    /// <summary>
+    /// Список доступных в сценарии действий, задается через маску
+    /// </summary>
     [Serializable]
     public sealed class ActionProfile
     {
@@ -20,14 +23,38 @@ namespace Training.Lessons.Actions
         /// <param name="mask"></param>
         public void WriteMask(IDiscreteActionMask mask)
         {
-            // В маске для всех веток должен быть активен хотя бы 1 индекс
-            foreach (var branch in Enum.GetValues(typeof(ActionDiscrete.ID)))
+            if (mask == null)
+                throw new ArgumentNullException(nameof(mask));
+
+            // Первый сценарий использует одну дискретную ветку взаимодействия:
+            // 0 = None, 1 = Grab, 2 = Ability. Активный профиль может разрешить
+            // дополнительные действия; None всегда обязан остаться доступным.
+            const int branch = 0;
+            // Ветка содержит три действия: None (0), Grab (1), Ability (2).
+            // По умолчанию неактивное действие должно быть запрещено, а не
+            // оставлено включённым: маска ML-Agents стартует со всех разрешённых.
+            const int actionCount = 3;
+            bool[] enabled = new bool[actionCount];
+            enabled[0] = true;
+
+            if (_discreteActions != null)
             {
-                mask.SetActionEnabled((int)branch, 0, true);
                 foreach (var actionEnum in _discreteActions)
+                {
+                    if (actionEnum == null || !actionEnum.IsValid)
+                        continue;
+
                     foreach (var action in Enum.GetValues(actionEnum.EnumType))
-                        mask.SetActionEnabled((int)branch, (int)action, true);
+                    {
+                        int index = Convert.ToInt32(action);
+                        if (index >= 0 && index < actionCount)
+                            enabled[index] = true;
+                    }
+                }
             }
+
+            for (int action = 0; action < actionCount; action++)
+                mask.SetActionEnabled(branch, action, enabled[action]);
         }
     }
 }

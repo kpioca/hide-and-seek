@@ -1,4 +1,4 @@
-﻿using Training.Lessons.Rewards.Interface;
+using Training.Lessons.Rewards.Interface;
 
 namespace Training.Lessons.Rewards.Negative_Rewards
 {
@@ -6,7 +6,8 @@ namespace Training.Lessons.Rewards.Negative_Rewards
     {
         public float Calculate(RewardContext context, float weight)
         {
-            throw new System.NotImplementedException();
+            // Знак задаётся весом в RewardProfile (для штрафа вес отрицательный).
+            return weight;
         }
     }
 }

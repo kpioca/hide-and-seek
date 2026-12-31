@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Agents.Agents;
 using Training.Lessons.Rewards.Positive_Rewards.Events;
 using Training.Lessons.Scenario;
@@ -17,8 +17,11 @@ namespace Agents.Triggers
         {
             if (other.gameObject.TryGetComponent(out HiderView hiderAgent))
             {
-                hiderAgent.Facade.Catchable.GetCaught();
-                TargetReached?.Invoke(new TargetReachedEvent(Time.time - _context.TimeStart));
+                hiderAgent.Facade.State.MarkCaught();
+
+                var seeker = GetComponentInParent<AgentView>();
+                Guid agentId = seeker != null ? seeker.Facade.State.ID : Guid.Empty;
+                TargetReached?.Invoke(new TargetReachedEvent(agentId, Time.time - _context.TimeStart));
             }
         }
     }
