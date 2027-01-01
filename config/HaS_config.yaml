@@ -23,7 +23,7 @@ behaviors:
 environment_parameters:
   scenario_id:
     curriculum:
-    - name: seeker_navigation
+    - name: Seeker_Navigation_BasicOrientation_L01
       completion_criteria:
         measure: reward
         behavior: Seek
@@ -32,7 +32,7 @@ environment_parameters:
         signal_smoothing: true
         require_reset: false
       value: 0
-    - name: seeker_navigation_medium
+    - name: Seeker_Navigation_BasicOrientation_L02
       completion_criteria:
         measure: reward
         behavior: Seek
@@ -41,5 +41,122 @@ environment_parameters:
         signal_smoothing: true
         require_reset: false
       value: 1
-    - name: seeker_navigation_large
+    - name: Seeker_Navigation_BasicOrientation_L03
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
       value: 2
+    - name: Seeker_Navigation_BasicOrientation_L04
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 3
+    - name: Seeker_Navigation_BasicOrientation_L05
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 4
+    - name: Seeker_Navigation_BasicOrientation_L06
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 5
+    - name: Seeker_Navigation_BasicOrientation_L07
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 6
+    - name: Seeker_Navigation_BasicOrientation_L08
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 7
+    - name: Seeker_Navigation_BasicOrientation_L09
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 8
+    - name: Seeker_Navigation_BasicOrientation_L10
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 9
+    - name: Seeker_Navigation_BasicOrientation_L11
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 10
+    - name: Seeker_Navigation_BasicOrientation_L12
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 11
+    - name: Seeker_Navigation_BasicOrientation_L13
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 12
+    - name: Seeker_Navigation_BasicOrientation_L14
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 13
+    - name: Seeker_Navigation_BasicOrientation_L15
+      completion_criteria:
+        measure: reward
+        behavior: Seek
+        threshold: 0.8
+        min_lesson_length: 100
+        signal_smoothing: true
+        require_reset: false
+      value: 14
+    - name: Seeker_Navigation_BasicOrientation_L16
+      value: 15

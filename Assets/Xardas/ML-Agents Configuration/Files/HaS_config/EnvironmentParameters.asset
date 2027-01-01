@@ -19,7 +19,7 @@ MonoBehaviour:
   curriculums:
   - name: scenario_id
     lessons:
-    - name: seeker_navigation
+    - name: Seeker_Navigation_BasicOrientation_L01
       completionCriteria:
         measure: 1
         behavior: Seek
@@ -28,7 +28,7 @@ MonoBehaviour:
         signalSmoothing: 1
         requireReset: 0
       value: 0
-    - name: seeker_navigation_medium
+    - name: Seeker_Navigation_BasicOrientation_L02
       completionCriteria:
         measure: 1
         behavior: Seek
@@ -37,5 +37,129 @@ MonoBehaviour:
         signalSmoothing: 1
         requireReset: 0
       value: 1
-    - name: seeker_navigation_large
+    - name: Seeker_Navigation_BasicOrientation_L03
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L04
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L05
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L06
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L07
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L08
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L09
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L10
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L11
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L12
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L13
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L14
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L15
+      completionCriteria:
+        measure: 1
+        behavior: Seek
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
+      value: 2
+    - name: Seeker_Navigation_BasicOrientation_L16
+      completionCriteria:
+        measure: 0
+        behavior: 
+        threshold: 0.8
+        minLessonLength: 100
+        signalSmoothing: 1
+        requireReset: 0
       value: 2

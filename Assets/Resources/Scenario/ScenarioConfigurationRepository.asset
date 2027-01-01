@@ -13,8 +13,21 @@ MonoBehaviour:
   m_Name: ScenarioConfigurationRepository
   m_EditorClassIdentifier: 
   Configurations:
-    keyData: 000000000100000002000000
+    keyData: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f000000
     valueData:
-    - {fileID: 11400000, guid: 9a4b32b6ee610c042ac88733529427da, type: 2}
-    - {fileID: 11400000, guid: d274f93ad90c4171b07905f79d8ab9ba, type: 2}
-    - {fileID: 11400000, guid: e863002308c3486593371b0a993af184, type: 2}
+    - {fileID: 11400000, guid: 24e1953665c0cc04fb64c677edabc185, type: 2}
+    - {fileID: 11400000, guid: 23922cc9dd1652543b2fd3352f916abc, type: 2}
+    - {fileID: 11400000, guid: 61042f4d6e3fd3b49b6d560d34d71c73, type: 2}
+    - {fileID: 11400000, guid: 64fb137430b26bd47b1786b11e772318, type: 2}
+    - {fileID: 11400000, guid: 72fdd8e5fd68c9449b767bc5fc767b3f, type: 2}
+    - {fileID: 11400000, guid: 1f036041d550b914688e707c543dfb01, type: 2}
+    - {fileID: 11400000, guid: fa537a7bd2fdfde44ba641cfa17a6bc6, type: 2}
+    - {fileID: 11400000, guid: f55497ed6f4169044929abe203f4ea07, type: 2}
+    - {fileID: 11400000, guid: 2d53605f135da374f84a3da1e8826fc8, type: 2}
+    - {fileID: 11400000, guid: da13cbf7b4e948b46a8053d316db79a9, type: 2}
+    - {fileID: 11400000, guid: ab08aa96ee52cda4aaa22498d2f85788, type: 2}
+    - {fileID: 11400000, guid: 3e285def95ea44643b5d0d5c5f141b4b, type: 2}
+    - {fileID: 11400000, guid: 7585d9eceb4ac264c88dc41cf42ec648, type: 2}
+    - {fileID: 11400000, guid: 3f5949de1d241fa498b07ddd784cfc0f, type: 2}
+    - {fileID: 11400000, guid: de9d6e8bc4b3f56479e32803d36b8bad, type: 2}
+    - {fileID: 11400000, guid: 0202f04f128a24a448d11cb76aff2943, type: 2}

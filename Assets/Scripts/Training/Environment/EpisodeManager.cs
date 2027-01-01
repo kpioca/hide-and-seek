@@ -68,7 +68,8 @@ namespace Training.Environment
 
         private IScenario ChooseScenario()
         {
-            ScenarioID scenarioID = ScenarioID.SeekerNavigation;
+            const ScenarioID firstLevel = ScenarioID.Seeker_Navigation_BasicOrientation_L01;
+            ScenarioID scenarioID = firstLevel;
             try
             {
                 var environmentParameters = Academy.Instance != null
@@ -77,14 +78,14 @@ namespace Training.Environment
                 if (environmentParameters != null)
                 {
                     float parameterValue = environmentParameters.GetWithDefault(
-                        ScenarioIdParameter, (float)ScenarioID.SeekerNavigation);
+                        ScenarioIdParameter, (float)firstLevel);
                     scenarioID = (ScenarioID)Mathf.RoundToInt(parameterValue);
                 }
             }
             catch (Exception exception)
             {
                 _logger.LogWarning(this,
-                    $"Параметр среды {ScenarioIdParameter} недоступен, используется SeekerNavigation: {exception.Message}",
+                    $"Параметр среды {ScenarioIdParameter} недоступен, используется {firstLevel}: {exception.Message}",
                     Logging.LogTag.AGENT_INFO);
             }
 

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0f35a300b14b75b5043bc2820c5d59, type: 3}
+  m_Name: Seeker_Navigation_BasicOrientation_L09
+  m_EditorClassIdentifier: 
+  <ObservationProfile>k__BackingField:
+    _observations: 0000000001000000020000000300000004000000050000000600000007000000
+  <ActionProfile>k__BackingField:
+    _discreteActions: []
+  <RewardProfile>k__BackingField:
+    _strategies:
+    - <StrategyID>k__BackingField: 0
+      <Weight>k__BackingField: 0.1
+    - <StrategyID>k__BackingField: 1
+      <Weight>k__BackingField: -0.001
+    _eventStrategies:
+    - <Strategy>k__BackingField: 0
+      <Weight>k__BackingField: 1
+    - <Strategy>k__BackingField: 1
+      <Weight>k__BackingField: -0.1
+  <AgentParameters>k__BackingField:
+    <AmountSeekers>k__BackingField: 1
+    <AmountHiders>k__BackingField: 0
+    <RayLength>k__BackingField: 6
+    <RayAngle>k__BackingField: 90
+    <RayCount>k__BackingField: 5
+  <MapGenerationSettings>k__BackingField:
+    <Width>k__BackingField: 8
+    <Height>k__BackingField: 8
+    <GenerateOneRoom>k__BackingField: 1
+    <MinPartitionSize>k__BackingField: 10
+    <RoomPadding>k__BackingField: 1
+    <MaxDepth>k__BackingField: 8
+    <CorridorWidth>k__BackingField: 1
+    <SquareRooms>k__BackingField: 0
+    <GenerateExtraConnections>k__BackingField: 0
+    <Seed>k__BackingField: 0
+    <ExtraConnectionSettings>k__BackingField:
+      <MaxExtraConnections>k__BackingField: 6
+      <MaxConnectionsPerRoom>k__BackingField: 4
+      <MaxConnectionDistance>k__BackingField: 40
+  <SpawnRoomSettings>k__BackingField:
+    _minRoomSize: 5
+  <DurationEpisode>k__BackingField: 20
+  <TargetReachRadius>k__BackingField: 0.75
+  <OrientationBlock>k__BackingField: 2
+  <TargetDistance>k__BackingField: {x: 2, y: 3}

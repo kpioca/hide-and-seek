@@ -28,15 +28,8 @@ namespace Training.Lessons.Scenario
                     $"Для сценария [{scenarioID}] не найдена конфигурация.");
 
             configuration.Validate();
-            IScenario scenario = scenarioID switch
-            {
-                ScenarioID.SeekerNavigation or
-                ScenarioID.SeekerNavigationMedium or
-                ScenarioID.SeekerNavigationLarge => new SeekerNavigationScenario(
-                    configuration, _context, _rewardEvents, _logger),
-                _ => throw new NotSupportedException(
-                    $"Сценарий [{scenarioID}] не поддерживается ScenarioFactory.")
-            };
+            IScenario scenario = new SeekerNavigationScenario(
+                configuration, _context, _rewardEvents, _logger);
 
             _logger.Log(this,
                 $"Создан сценарий [{scenarioID}] с длительностью {configuration.DurationEpisode} с",

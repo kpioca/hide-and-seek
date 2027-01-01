@@ -20,6 +20,8 @@ namespace Training.Lessons.Parameters
         [field: SerializeField] public SpawnRoomSettings SpawnRoomSettings { get; set; }
         [field: SerializeField] public float DurationEpisode { get; set; }
         [field: SerializeField] public float TargetReachRadius { get; set; } = 0.75f;
+        [field: SerializeField] public int OrientationBlock { get; set; }
+        [field: SerializeField] public Vector2 TargetDistance { get; set; } = new(2f, 2f);
 
         public void Validate()
         {

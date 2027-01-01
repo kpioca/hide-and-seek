@@ -1,5 +1,6 @@
 using Agents.Facade;
 using Training.Lessons.Parameters;
+using UnityEngine;
 
 namespace Systems.Spawn
 {
@@ -8,6 +9,6 @@ namespace Systems.Spawn
     /// </summary>
     public interface IAgentSpawnFactory
     {
-        AgentFacade SpawnSeeker(ScenarioConfiguration configuration);
+        AgentFacade SpawnSeeker(ScenarioConfiguration configuration, Vector3 floorPosition, Quaternion rotation);
     }
 }

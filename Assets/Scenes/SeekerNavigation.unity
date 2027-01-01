@@ -556,6 +556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b872e4a5338442a2bf6e9a6cc8778bfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _overviewCamera: {fileID: 598139465}
 --- !u!114 &1900000000000000013
 MonoBehaviour:
   m_ObjectHideFlags: 0
