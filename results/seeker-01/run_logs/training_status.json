@@ -1,0 +1,59 @@
+{
+    "scenario_id": {
+        "lesson_num": 15
+    },
+    "Seek": {
+        "checkpoints": [
+            {
+                "steps": 499974,
+                "file_path": "results\\seeker-01\\Seek\\Seek-499974.onnx",
+                "reward": 0.7382522359366218,
+                "creation_time": 1798832741.6625872,
+                "auxillary_file_paths": [
+                    "results\\seeker-01\\Seek\\Seek-499974.pt"
+                ]
+            },
+            {
+                "steps": 929339,
+                "file_path": "results\\seeker-01\\Seek\\Seek-929339.onnx",
+                "reward": 0.7263373638547602,
+                "creation_time": 1798835075.9912179,
+                "auxillary_file_paths": [
+                    "results\\seeker-01\\Seek\\Seek-929339.pt"
+                ]
+            },
+            {
+                "steps": 999940,
+                "file_path": "results\\seeker-01\\Seek\\Seek-999940.onnx",
+                "reward": 0.8824437186551782,
+                "creation_time": 1798835937.6800401,
+                "auxillary_file_paths": [
+                    "results\\seeker-01\\Seek\\Seek-999940.pt"
+                ]
+            },
+            {
+                "steps": 1395649,
+                "file_path": "results\\seeker-01\\Seek\\Seek-1395649.onnx",
+                "reward": 1.3382302677329583,
+                "creation_time": 1798837995.9650059,
+                "auxillary_file_paths": [
+                    "results\\seeker-01\\Seek\\Seek-1395649.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 1395649,
+            "file_path": "results\\seeker-01\\Seek.onnx",
+            "reward": 1.3382302677329583,
+            "creation_time": 1798837995.9650059,
+            "auxillary_file_paths": [
+                "results\\seeker-01\\Seek\\Seek-1395649.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.7.1+cu118"
+    }
+}
